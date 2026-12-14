@@ -6,7 +6,7 @@
     <meta name="facebook-domain-verification" content="wizjl0iityfz38kbv5jya00xtr0vad" />
     <title>Gestión Nómade - Administración de Propiedades en Algarrobo</title>
     <link rel="icon" type="image/png" href="favicon-mascota.png">
-    <meta name="description" content="Administración de propiedades de arriendo temporal en Algarrobo. Gestionamos reservas, huéspedes y operación para que tu propiedad genere ingresos. Evaluación inicial sin costo.">
+    <meta name="description" content="Administración de propiedades de renta corta en Algarrobo. Gestionamos reservas, huéspedes y operación para que tu propiedad genere ingresos. Evaluación inicial sin costo.">
     <link rel="canonical" href="https://gestion-nomade.cl/">
     <meta name="theme-color" content="#2d4f59">
 
@@ -15,7 +15,7 @@
     <meta property="og:locale" content="es_CL">
     <meta property="og:site_name" content="Gestión Nómade">
     <meta property="og:title" content="Gestión Nómade - Administración de Propiedades en Algarrobo">
-    <meta property="og:description" content="Haz que tu propiedad trabaje por ti. Administración local de arriendo temporal en Algarrobo. Evaluación inicial sin costo.">
+    <meta property="og:description" content="Haz que tu propiedad trabaje por ti. Administración local de renta corta en Algarrobo. Evaluación inicial sin costo.">
     <meta property="og:url" content="https://gestion-nomade.cl/">
     <meta property="og:image" content="https://gestion-nomade.cl/og-image.jpg">
     <meta property="og:image:width" content="1200">
@@ -31,7 +31,7 @@
       "@context": "https://schema.org",
       "@type": "LocalBusiness",
       "name": "Gestión Nómade",
-      "description": "Administración local de propiedades de arriendo temporal en Algarrobo: reservas, huéspedes, precios y operación presencial.",
+      "description": "Administración local de propiedades de renta corta en Algarrobo: reservas, huéspedes, precios y operación presencial.",
       "url": "https://gestion-nomade.cl/",
       "logo": "https://gestion-nomade.cl/nomade-logo-mascota.png",
       "image": "https://gestion-nomade.cl/og-image.jpg",
@@ -43,7 +43,7 @@
         "addressRegion": "Región de Valparaíso",
         "addressCountry": "CL"
       },
-      "areaServed": ["Algarrobo", "Mirasol", "El Yeco"]
+      "areaServed": ["Algarrobo", "El Canelo", "El Quisco"]
     }
     </script>
 
@@ -359,11 +359,14 @@
             color: var(--white);
             margin-bottom: 1.5rem;
             line-height: 1.2;
+            /* [NUEVO] sombra suave para separar el texto de la foto */
+            text-shadow: 0 2px 14px rgba(20, 38, 44, 0.55), 0 1px 3px rgba(0, 0, 0, 0.35);
         }
 
         .hero p {
             font-size: 1.1rem;
             color: var(--white);
+            text-shadow: 0 1px 10px rgba(20, 38, 44, 0.6), 0 1px 2px rgba(0, 0, 0, 0.35);
             margin-bottom: 2rem;
             line-height: 1.7;
         }
@@ -378,7 +381,7 @@
         .btn {
             display: inline-block;
             padding: 0.9rem 2rem;
-            border-radius: 3px;
+            border-radius: 6px;
             font-weight: 600;
             font-size: 0.9rem;
             transition: all 0.3s ease;
@@ -529,7 +532,7 @@
             margin: 2.5rem 0;
             background: var(--white);
             border: 1px solid var(--border);
-            border-radius: 3px;
+            border-radius: 12px;
             overflow: hidden;
         }
 
@@ -599,7 +602,7 @@
             height: auto;
             max-width: 100%;
             display: block;
-            border-radius: 3px;
+            border-radius: 12px;
             margin: 0 auto;
         }
 
@@ -617,7 +620,7 @@
                 height: auto;
                 margin: 0 auto;
                 display: block;
-                border-radius: 3px;
+                border-radius: 12px;
             }
         }
 
@@ -652,7 +655,7 @@
         .plan-card {
             background: var(--white);
             border: 1px solid var(--border);
-            border-radius: 3px;
+            border-radius: 12px;
             padding: 2rem;
             transition: all 0.3s ease;
         }
@@ -707,6 +710,222 @@
             color: var(--text-light);
             margin-bottom: 1.5rem;
             font-style: italic;
+        }
+
+
+        /* ====== [NUEVO] Bajada bajo el logo ====== */
+        .logo-tagline {
+            display: block;
+            margin-top: 0.3rem;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.68rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            line-height: 1.2;
+            color: var(--accent);
+            white-space: nowrap;
+            transition: font-size 0.25s ease;
+        }
+        header.scrolled .logo-tagline { font-size: 0.6rem; }
+        @media (max-width: 768px) {
+            .logo-tagline { font-size: 0.58rem; }
+            header.scrolled .logo-tagline { font-size: 0.54rem; }
+        }
+
+        /* ====== [NUEVO] ¿En cuál te reconoces? ====== */
+        .perfiles-section { background: var(--white); }
+        .perfiles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        .perfil-card {
+            background: var(--light-bg);
+            border: 1px solid var(--border);
+            border-top: 4px solid var(--secondary);
+            border-radius: 12px;
+            padding: 1.6rem 1.4rem;
+            display: flex;
+            flex-direction: column;
+            scroll-margin-top: 90px;
+            transition: box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+        .perfil-card:target {
+            border-color: var(--accent);
+            border-top-color: var(--accent);
+            box-shadow: 0 8px 24px rgba(45, 79, 89, 0.15);
+        }
+        .perfil-kicker {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+        .perfil-card h3 {
+            font-size: 1.15rem;
+            color: var(--accent);
+            line-height: 1.35;
+            margin-bottom: 0.8rem;
+        }
+        .perfil-card p {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        .perfil-plan {
+            font-size: 0.82rem;
+            color: var(--text-light);
+            margin-top: auto;
+            margin-bottom: 1rem;
+        }
+        .perfil-plan a { color: var(--accent); font-weight: 600; text-decoration: underline; }
+        .perfil-card .btn { text-align: center; padding: 0.75rem 1rem; font-size: 0.85rem; }
+
+        /* ====== [NUEVO] Precio de planes y servicio adicional ====== */
+        .plan-price strong {
+            display: block;
+            font-style: normal;
+            font-size: 1.35rem;
+            color: var(--secondary);
+            font-family: 'Playfair Display', serif;
+        }
+        .plans-costs-note {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            text-align: center;
+            max-width: 720px;
+            margin: 1.8rem auto 0;
+        }
+        .addon-card {
+            max-width: 860px;
+            margin: 2.5rem auto 0;
+            background: var(--white);
+            border: 1px dashed var(--secondary);
+            border-radius: 12px;
+            padding: 1.6rem 1.8rem;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 1rem 2rem;
+            align-items: center;
+        }
+        .addon-card .addon-kicker {
+            font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em;
+            text-transform: uppercase; color: var(--secondary); margin-bottom: 0.3rem;
+        }
+        .addon-card h3 { font-size: 1.25rem; color: var(--accent); margin-bottom: 0.5rem; }
+        .addon-card p { font-size: 0.88rem; line-height: 1.6; }
+        .addon-price { text-align: right; white-space: nowrap; }
+        .addon-price strong { display: block; font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--secondary); }
+        .addon-price span { font-size: 0.8rem; color: var(--text-light); }
+        @media (max-width: 640px) {
+            .addon-card { grid-template-columns: 1fr; }
+            .addon-price { text-align: left; }
+        }
+
+
+        /* ====== [NUEVO] Quién está detrás + reseñas ====== */
+        .about-section { background: var(--light-bg); }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 260px minmax(0, 1fr);
+            gap: 2.5rem;
+            align-items: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .about-photo {
+            width: 260px; height: 260px; border-radius: 50%;
+            object-fit: cover; display: block;
+            border: 6px solid var(--white);
+            box-shadow: 0 10px 30px rgba(45, 79, 89, 0.15);
+        }
+        .about-photo-placeholder {
+            width: 220px; height: 220px; border-radius: 50%;
+            background: var(--primary); color: var(--accent);
+            display: flex; align-items: center; justify-content: center; text-align: center;
+            font-size: 0.85rem; font-weight: 600; padding: 2rem;
+            border: 6px solid var(--white);
+            box-shadow: 0 10px 30px rgba(45, 79, 89, 0.15);
+        }
+        .about-kicker { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--secondary); margin-bottom: 0.4rem; }
+        .about-text h2 { font-size: 2rem; color: var(--accent); margin-bottom: 1rem; line-height: 1.2; }
+        .about-text p { font-size: 1rem; line-height: 1.7; margin-bottom: 0.9rem; }
+        .about-sign { font-family: 'Playfair Display', serif; font-style: italic; color: var(--secondary); font-size: 1.1rem; }
+        .reviews-head { text-align: center; margin: 3.5rem auto 1.8rem; max-width: 700px; }
+        .reviews-head h3 { font-size: 1.6rem; color: var(--accent); margin-bottom: 0.5rem; }
+        .reviews-score { font-size: 0.95rem; color: var(--text); }
+        .reviews-score strong { color: var(--secondary); font-size: 1.15rem; }
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.5rem;
+        }
+        @media (max-width: 900px) {
+            .reviews-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 600px) {
+            .reviews-grid { grid-template-columns: 1fr; }
+            .review-card.solo-escritorio { display: none; }
+        }
+        .review-card {
+            background: var(--white); border: 1px solid var(--border); border-radius: 12px;
+            padding: 1.5rem; display: flex; flex-direction: column;
+        }
+        .review-stars { color: var(--secondary); letter-spacing: 0.15em; font-size: 0.95rem; margin-bottom: 0.7rem; }
+        .review-card blockquote { font-size: 0.92rem; line-height: 1.65; margin: 0 0 1rem; }
+        .review-card cite { margin-top: auto; font-style: normal; font-size: 0.8rem; color: var(--text-light); }
+        .review-card cite strong { color: var(--accent); }
+        .reviews-note { text-align: center; font-size: 0.85rem; color: var(--text-light); margin-top: 1.5rem; }
+        @media (max-width: 700px) {
+            .about-grid { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+            .about-text h2 { font-size: 1.6rem; }
+        }
+
+
+        /* ====== [NUEVO] Muestra de liquidación ====== */
+        .control-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 3rem; align-items: center; max-width: 1000px; margin: 0 auto; }
+        .control-grid .section-title, .control-grid .control-text { text-align: left; margin-left: 0; }
+        .control-list { list-style: none; margin-top: 1.2rem; font-size: 0.92rem; line-height: 1.9; }
+        .control-list li::before { content: "✓"; color: var(--secondary); font-weight: 700; margin-right: 0.6rem; }
+        .liq-card { background: var(--white); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 14px 40px rgba(45,79,89,0.14); padding: 1.6rem 1.6rem 1.2rem; transform: rotate(-1deg); }
+        .liq-top { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid var(--accent); padding-bottom: 0.7rem; margin-bottom: 0.9rem; gap: 1rem; }
+        .liq-top strong { font-family: 'Playfair Display', serif; color: var(--accent); font-size: 1.15rem; }
+        .liq-top span { font-size: 0.75rem; color: var(--text-light); white-space: nowrap; }
+        .liq-meta { font-size: 0.8rem; color: var(--text-light); margin-bottom: 0.8rem; }
+        .liq-row { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.86rem; padding: 0.42rem 0; border-bottom: 1px dashed var(--border); }
+        .liq-row span:last-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
+        .liq-row.neg span:last-child { color: var(--secondary); }
+        .liq-row small { color: var(--text-light); font-size: 0.72rem; margin-left: 0.3rem; }
+        .liq-total { display: flex; justify-content: space-between; align-items: baseline; margin-top: 0.9rem; padding: 0.8rem 0.9rem; background: var(--accent); color: var(--white); border-radius: 8px; }
+        .liq-total span:first-child { font-size: 0.85rem; font-weight: 600; }
+        .liq-total span:last-child { font-family: 'Playfair Display', serif; font-size: 1.35rem; white-space: nowrap; }
+        .liq-foot { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.9rem; }
+        .liq-foot span { font-size: 0.7rem; background: var(--light-bg); border: 1px solid var(--border); border-radius: 20px; padding: 0.2rem 0.6rem; color: var(--accent); }
+        .liq-note { font-size: 0.72rem; color: var(--text-light); text-align: center; margin-top: 0.8rem; }
+        @media (max-width: 800px) {
+            .control-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .control-grid .section-title, .control-grid .control-text { text-align: center; }
+            .control-list { display: inline-block; text-align: left; }
+            .control-copy { text-align: center; }
+            .liq-card { transform: none; }
+        }
+
+
+        /* ====== [NUEVO] Aviso de cookies (informativo) ====== */
+        .cookie-bar {
+            position: fixed; left: 1rem; bottom: 1rem; z-index: 950;
+            max-width: 460px; background: var(--accent); color: var(--white);
+            border-radius: 12px; padding: 1rem 1.2rem; box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+            display: flex; align-items: center; gap: 1rem; font-size: 0.85rem; line-height: 1.5;
+        }
+        .cookie-bar[hidden] { display: none; }
+        .cookie-bar a { color: var(--primary); text-decoration: underline; }
+        .cookie-bar button { flex-shrink: 0; background: var(--secondary); color: #E8DFD3; border: none; border-radius: 6px; padding: 0.6rem 1rem; font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 0.82rem; cursor: pointer; min-height: 40px; }
+        @media (max-width: 600px) {
+            .cookie-bar { left: 0.6rem; right: 5.2rem; bottom: 0.6rem; max-width: none; flex-direction: column; align-items: stretch; gap: 0.6rem; font-size: 0.8rem; }
         }
 
         /* Acordeón de detalles */
@@ -845,7 +1064,7 @@
         .form-container {
             background: var(--white);
             padding: 2rem;
-            border-radius: 3px;
+            border-radius: 12px;
             max-width: 600px;
             margin: 2rem auto 0;
             border: 1px solid var(--border);
@@ -868,7 +1087,7 @@
             width: 100%;
             padding: 0.75rem;
             border: 1px solid var(--border);
-            border-radius: 3px;
+            border-radius: 6px;
             font-family: 'Montserrat', sans-serif;
             font-size: 0.9rem;
             color: var(--text);
@@ -928,7 +1147,7 @@
             padding: 0.7rem 0.9rem;
             background: var(--light-bg);
             border-left: 3px solid var(--accent);
-            border-radius: 3px;
+            border-radius: 8px;
             font-size: 0.85rem;
             line-height: 1.5;
             color: var(--text);
@@ -1079,7 +1298,7 @@
         .faq-item {
             background: var(--light-bg);
             margin-bottom: 0.8rem;
-            border-radius: 3px;
+            border-radius: 12px;
             overflow: hidden;
             border: 1px solid var(--border);
         }
@@ -1117,7 +1336,7 @@
         }
 
         .faq-item.active .faq-answer {
-            max-height: 400px;
+            max-height: 1500px;
             padding: 0 1.2rem 1.2rem 1.2rem;
         }
 
@@ -1196,7 +1415,7 @@
 
         .modal-content {
             background: var(--white);
-            border-radius: 3px;
+            border-radius: 12px;
             padding: 2.5rem;
             max-width: 400px;
             text-align: center;
@@ -1337,15 +1556,16 @@
         <div class="header-content">
             <a href="#inicio" class="logo-link" aria-label="Gestión Nómade, volver al inicio">
                 <img src="nomade-logo-mascota.png" alt="Gestión Nómade" class="logo" width="180" height="54">
+                <span class="logo-tagline">Administración local en Algarrobo</span>
             </a>
             <ul class="nav" id="main-nav">
                 <li><a href="#como-funciona">Cómo funciona</a></li>
                 <li><a href="#planes">Planes</a></li>
                 <li><a href="#preguntas">Preguntas frecuentes</a></li>
                 <li><a href="#evaluacion">Evaluación</a></li>
-                <li class="nav-cta-mobile"><a href="#evaluacion" class="btn btn-primary">Evaluar propiedad</a></li>
+                <li class="nav-cta-mobile"><a href="#evaluacion" class="btn btn-primary">Evaluar mi propiedad</a></li>
             </ul>
-            <a href="#evaluacion" class="btn btn-primary header-cta">Evaluar propiedad</a>
+            <a href="#evaluacion" class="btn btn-primary header-cta">Evaluar mi propiedad</a>
             <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-nav"><span></span></button>
         </div>
     </header>
@@ -1357,7 +1577,7 @@
              sizes="100vw" width="1920" height="1080" alt="" fetchpriority="high" decoding="async">
         <div class="container hero-content">
             <h1>Haz que tu propiedad trabaje por ti.</h1>
-            <p>Administramos propiedades de arriendo temporal en Algarrobo para que generen ingresos, entreguen una buena experiencia a sus huéspedes y se mantengan bien gestionadas.</p>
+            <p>Administramos propiedades de renta corta en Algarrobo para que generen ingresos, entreguen una buena experiencia a sus huéspedes y se mantengan bien gestionadas.</p>
             <p style="font-size: 1rem; color: rgba(255,255,255,0.95);"><strong>Nosotras nos encargamos del día a día. Tú mantienes el control.</strong></p>
             <div class="hero-ctas">
                 <a href="#evaluacion" class="btn btn-primary">Quiero evaluar mi propiedad</a>
@@ -1378,7 +1598,7 @@
                 <div class="value-item">
                     <img src="rentabilizacion.webp" alt="Rentabilidad" class="value-icon" width="240" height="240" loading="lazy" decoding="async">
                     <h3>Rentabilidad</h3>
-                    <p>Optimizamos la publicación, precios y disponibilidad para aprovechar mejor cada oportunidad de arriendo.</p>
+                    <p>Optimizamos la publicación, precios y disponibilidad para aprovechar mejor cada oportunidad de reserva.</p>
                 </div>
                 <div class="value-item">
                     <img src="huespedes.webp" alt="Experiencia" class="value-icon" width="240" height="240" loading="lazy" decoding="async">
@@ -1410,7 +1630,7 @@
                 <div class="process-step">
                     <div class="step-number">01</div>
                     <h3>Conocemos y evaluamos</h3>
-                    <p>Revisamos tu propiedad: ubicación, estado, presentación, equipamiento y potencial. Evaluamos si reúne las condiciones para funcionar como alojamiento temporal y qué aspectos debemos considerar antes de comenzar.</p>
+                    <p>Revisamos tu propiedad: ubicación, estado, presentación, equipamiento y potencial. Evaluamos si reúne las condiciones para funcionar en renta corta y qué aspectos debemos considerar antes de comenzar.</p>
                 </div>
                 <div class="process-step">
                     <div class="step-number">02</div>
@@ -1427,6 +1647,48 @@
                     <h3>Tú recibes resultados</h3>
                     <p>Mantienes el control de tu propiedad y recibes información clara sobre su desempeño.</p>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- [NUEVO] ¿EN CUÁL TE RECONOCES? -->
+    <section class="section perfiles-section" id="perfiles">
+        <div class="container">
+            <h2 class="section-title">¿En cuál te reconoces?</h2>
+            <p class="section-subtitle">Cada propietario llega con una inquietud distinta. Empieza por la tuya.</p>
+
+            <div class="perfiles-grid">
+                <article class="perfil-card" id="casa-familiar">
+                    <p class="perfil-kicker">Casa familiar</p>
+                    <h3>&ldquo;Es la casa de la familia y me cuesta soltarla.&rdquo;</h3>
+                    <p>La cuidamos como la cuidas tú: inventario al comenzar, revisión de estado y reglas claras para cada huésped. Tú decides qué fechas quedan para tu familia.</p>
+                    <p class="perfil-plan">Para empezar: <a href="#planes">Asesoría o Gestión</a></p>
+                    <a href="#evaluacion" class="btn btn-primary perfil-cta" data-perfil="casa-familiar">Quiero evaluar mi propiedad</a>
+                </article>
+
+                <article class="perfil-card" id="inversion">
+                    <p class="perfil-kicker">Inversión</p>
+                    <h3>&ldquo;La compré para invertir y quiero números claros.&rdquo;</h3>
+                    <p>Precios ajustados por temporada, una comisión solo sobre lo que efectivamente se reserva y un reporte mensual con ingresos, gastos y respaldos. Sabes cuánto rinde, mes a mes.</p>
+                    <p class="perfil-plan">Para empezar: <a href="#planes">Gestión o Nómade</a></p>
+                    <a href="#evaluacion" class="btn btn-primary perfil-cta" data-perfil="inversion">Quiero evaluar mi propiedad</a>
+                </article>
+
+                <article class="perfil-card" id="ya-arriendo">
+                    <p class="perfil-kicker">Ya arriendo</p>
+                    <h3>&ldquo;Ya arriendo por mi cuenta y me está consumiendo.&rdquo;</h3>
+                    <p>Tomamos la operación sin partir de cero, incluido el aseo entre estadías, que es lo que más tiempo consume. Mantenemos tu estilo, tus reglas y lo que ya construiste; tú descansas y te enteras de todo en el reporte mensual.</p>
+                    <p class="perfil-plan">Para empezar: <a href="#planes">Nómade (incluye coordinación del aseo)</a></p>
+                    <a href="#evaluacion" class="btn btn-primary perfil-cta" data-perfil="ya-arriendo">Quiero evaluar mi propiedad</a>
+                </article>
+
+                <article class="perfil-card" id="cabana">
+                    <p class="perfil-kicker">Cabaña</p>
+                    <h3>&ldquo;Tengo una cabaña y la arriendo por dato.&rdquo;</h3>
+                    <p>Te ayudamos a publicarla en Airbnb y a llenar más fechas, con pago asegurado, huéspedes verificados y protección ante daños. Si prefieres seguir recibiendo tú a tus huéspedes, lo coordinamos así. Gente de aquí, trato directo.</p>
+                    <p class="perfil-plan">Para empezar: <a href="#planes">Gestión (tú haces la entrega de llaves)</a></p>
+                    <a href="#evaluacion" class="btn btn-primary perfil-cta" data-perfil="cabana">Quiero evaluar mi propiedad</a>
+                </article>
             </div>
         </div>
     </section>
@@ -1515,7 +1777,7 @@
                 <div class="plan-card">
                     <h3 class="plan-name">Asesoría</h3>
                     <p class="plan-description">Tú gestionas el día a día. Nosotras te ayudamos a hacerlo mejor.</p>
-                    <p class="plan-price">Tarifa personalizada según tu situación</p>
+                    <p class="plan-price"><strong>$150.000</strong>Pago único</p>
                     
                     <div class="accordion">
                         <div class="accordion-item">
@@ -1543,7 +1805,7 @@
                         <span class="plan-badge">Recomendado</span>
                     </div>
                     <p class="plan-description">Nosotras gestionamos reservas, huéspedes y la operación online. Tú mantienes el control.</p>
-                    <p class="plan-price">Comisión sobre ingresos brutos</p>
+                    <p class="plan-price"><strong>15%</strong>de los ingresos por reservas</p>
                     
                     <div class="accordion">
                         <div class="accordion-item">
@@ -1570,7 +1832,7 @@
                 <div class="plan-card">
                     <h3 class="plan-name">Nómade</h3>
                     <p class="plan-description">La gestión más completa. Nosotras nos hacemos cargo de la operación presencial.</p>
-                    <p class="plan-price">Comisión diferenciada según la propiedad</p>
+                    <p class="plan-price"><strong>18%</strong>de los ingresos por reservas</p>
                     
                     <div class="accordion">
                         <div class="accordion-item">
@@ -1595,16 +1857,55 @@
                     </div>
                 </div>
             </div>
+
+            <p class="plans-costs-note">Solo cobramos comisión cuando hay reservas. El aseo y la lavandería se cobran al huésped al reservar. La reposición de insumos y amenities, las mantenciones y las tarifas de plataforma se descuentan del ingreso bruto y quedan detalladas en tu reporte mensual.</p>
+
+            <!-- [NUEVO] Servicio adicional -->
+            <div class="addon-card" id="decoracion">
+                <div>
+                    <p class="addon-kicker">Servicio adicional</p>
+                    <h3>Asesoría de decoración y amoblado</h3>
+                    <p>Dos propuestas para cada espacio de la propiedad, listado de artículos con precio y link de compra, y fotomontaje del espacio redecorado. Para que tu propiedad llegue a su primer huésped como se merece.</p>
+                </div>
+                <div class="addon-price">
+                    <strong>$200.000</strong>
+                    <span>Pago único</span>
+                </div>
+            </div>
         </div>
     </section>
 
     <!-- CONTROL -->
     <section class="section control-section">
         <div class="container">
-            <h2 class="section-title">Tú sigues teniendo el control.</h2>
-            <p class="control-text">
-                Delegar la gestión no significa perder tu propiedad ni tus decisiones. Tú decides cuándo utilizarla y qué cambios aprobar. Nosotras ejecutamos la operación y te mantenemos informado.
-            </p>
+            <div class="control-grid">
+                <div class="control-copy">
+                    <h2 class="section-title">Tú sigues teniendo el control.</h2>
+                    <p class="control-text">
+                        Delegar la gestión no significa perder tu propiedad ni tus decisiones. Tú decides cuándo utilizarla y qué cambios aprobar. Nosotras ejecutamos la operación y te mantenemos al tanto.
+                    </p>
+                    <ul class="control-list">
+                        <li>Liquidación mensual por correo, con resumen por WhatsApp</li>
+                        <li>Cada reserva, noche y gasto, detallado</li>
+                        <li>Boletas y comprobantes de cada gasto</li>
+                        <li>Comprobante de la transferencia a tu cuenta</li>
+                    </ul>
+                </div>
+                <!-- [NUEVO] Muestra de liquidación (montos ficticios) -->
+                <figure class="liq-card" aria-label="Ejemplo de liquidación mensual con montos ficticios">
+                    <div class="liq-top"><strong>Liquidación mensual</strong><span>Ejemplo · enero</span></div>
+                    <p class="liq-meta">Departamento 2D · Plan Nómade · 3 reservas · 9 noches</p>
+                    <div class="liq-row" style="font-weight:600;"><span>Pagado por Airbnb <small>3 reservas</small></span><span>$777.400</span></div>
+                    <p style="font-size:0.72rem;color:var(--text-light);margin:0.3rem 0 0.2rem;">Los huéspedes pagaron $920.000 (noches $800.000 + aseo $120.000); Airbnb ya descontó su tarifa del 15,5%.</p>
+                    <div class="liq-row neg"><span>Gestión Nómade <small>18% de las noches ($676.000)</small></span><span>−$121.680</span></div>
+                    <div class="liq-row neg"><span>Aseo <small>3 limpiezas × $40.000</small></span><span>−$120.000</span></div>
+                    <div class="liq-row neg"><span>Reposición de insumos y amenities <small>con boleta</small></span><span>−$24.000</span></div>
+                    <div class="liq-row neg"><span>Mantención: cambio de llave de agua <small>con boleta</small></span><span>−$15.000</span></div>
+                    <div class="liq-total"><span>Transferido a tu cuenta</span><span>$496.720</span></div>
+                    <div class="liq-foot"><span>Detalle por reserva</span><span>Respaldos de gastos</span><span>Comprobante de transferencia</span></div>
+                    <figcaption class="liq-note">Ejemplo ilustrativo con montos ficticios.</figcaption>
+                </figure>
+            </div>
         </div>
     </section>
 
@@ -1613,7 +1914,7 @@
         <div class="container">
             <h2 class="section-title">Estamos en Algarrobo porque tu propiedad también.</h2>
             <p class="local-text">
-                La gestión de un departamento no ocurre solo frente a una pantalla. Nuestra presencia local nos permite <strong>coordinar, supervisar y responder cuando la propiedad necesita atención</strong>, apoyándonos en una red de servicios de confianza.
+                La gestión de una propiedad no ocurre solo frente a una pantalla. Nuestra presencia local nos permite <strong>coordinar, supervisar y responder cuando la propiedad necesita atención</strong>, apoyándonos en una red de servicios de confianza.
             </p>
             <div class="local-features">
                 <div class="local-feature">
@@ -1634,12 +1935,66 @@
         </div>
     </section>
 
+    <!-- [NUEVO] QUIÉN ESTÁ DETRÁS + RESEÑAS -->
+    <section class="section about-section" id="quien-soy">
+        <div class="container">
+            <div class="about-grid">
+                <img src="natalia.webp" alt="Natalia, fundadora de Gestión Nómade, en el bosque de El Canelo, Algarrobo" class="about-photo" width="480" height="480" loading="lazy" decoding="async">
+                <div class="about-text">
+                    <p class="about-kicker">Quién está detrás</p>
+                    <h2>Hola, soy Natalia.</h2>
+                    <p>Algarrobo fue mi lugar de vacaciones cuando era niña y hoy es mi casa. Además soy viajera, así que conozco la renta corta desde los dos lados: sé qué hace que un huésped quiera volver y qué necesita un propietario para dormir tranquilo.</p>
+                    <p>Gestión Nómade nace de esas dos miradas: huéspedes felices que dejan 5 estrellas, y propietarios que saben exactamente qué pasa con su propiedad y con sus ingresos.</p>
+                    <p class="about-sign">Natalia, fundadora de Gestión Nómade</p>
+                </div>
+            </div>
+
+            <div class="reviews-head">
+                <h3>Lo que dicen los huéspedes</h3>
+                <p class="reviews-score"><strong>5,0 ★</strong> en 12 reseñas de Airbnb. Para un propietario, cada reseña así significa más reservas y mejores precios.</p>
+            </div>
+            <div class="reviews-grid">
+                <figure class="review-card">
+                    <div class="review-stars" aria-label="5 de 5 estrellas">★★★★★</div>
+                    <blockquote>&ldquo;El lugar estaba prácticamente nuevo, todo muy limpio, ordenado y bien cuidado (…). Se nota la preocupación por los detalles y el buen mantenimiento del espacio.&rdquo;</blockquote>
+                    <cite><strong>Felipe</strong> · Santiago · febrero 2026</cite>
+                </figure>
+                <figure class="review-card">
+                    <div class="review-stars" aria-label="5 de 5 estrellas">★★★★★</div>
+                    <blockquote>&ldquo;Natalia es una excelente anfitriona, siempre preocupada de ayudar y hacer que la experiencia de uno sea la mejor.&rdquo;</blockquote>
+                    <cite><strong>Denisse</strong> · Las Condes · marzo 2026</cite>
+                </figure>
+                <figure class="review-card">
+                    <div class="review-stars" aria-label="5 de 5 estrellas">★★★★★</div>
+                    <blockquote>&ldquo;El departamento es incluso mejor de lo que se ve en las fotos. Al llegar, todo estaba impecable y bien dispuesto para instalarse de inmediato.&rdquo;</blockquote>
+                    <cite><strong>Carlos</strong> · La Pintana · enero 2026</cite>
+                </figure>
+                <figure class="review-card">
+                    <div class="review-stars" aria-label="5 de 5 estrellas">★★★★★</div>
+                    <blockquote>&ldquo;El departamento estaba como nuevo, camas cómodas, sábanas limpias, toallas para cada uno (…). Agradecer a Natalia porque siempre respondió muy rápido.&rdquo;</blockquote>
+                    <cite><strong>Diana</strong> · enero 2026</cite>
+                </figure>
+                <figure class="review-card solo-escritorio">
+                    <div class="review-stars" aria-label="5 de 5 estrellas">★★★★★</div>
+                    <blockquote>&ldquo;Excelente estadía, Natalia siempre respondía a cada duda. El lugar limpio y el departamento estaba muy equipado, desde útiles de aseo hasta reservas en caso de ser necesario.&rdquo;</blockquote>
+                    <cite><strong>Nataly</strong> · Santiago · enero 2026</cite>
+                </figure>
+                <figure class="review-card solo-escritorio">
+                    <div class="review-stars" aria-label="5 de 5 estrellas">★★★★★</div>
+                    <blockquote>&ldquo;Todo muy limpio, cómodo y bonito. Natalia muy amable y con buena disposición para responder dudas, en un futuro nos gustaría volver.&rdquo;</blockquote>
+                    <cite><strong>Francisco</strong> · marzo 2026</cite>
+                </figure>
+            </div>
+            <p class="reviews-note">Reseñas reales de huéspedes en Airbnb, en una propiedad gestionada por nosotras en Algarrobo.</p>
+        </div>
+    </section>
+
     <!-- EVALUACIÓN -->
     <section class="section evaluation-section" id="evaluacion">
         <div class="container">
-            <h2 class="section-title">Conoce el potencial de tu propiedad.</h2>
+            <h2 class="section-title">Descubre el potencial de tu propiedad.</h2>
             <p class="section-subtitle">
-                Cuéntanos dónde está, cómo es y cuánto la utilizas. Evaluaremos su ubicación, características y condiciones para orientarte sobre su potencial de arriendo temporal y las mejoras que podrían ayudar a potenciarla.
+                Cuéntanos dónde está y cómo es. Evaluaremos su ubicación, características y condiciones para orientarte sobre su potencial de renta corta y las mejoras que podrían ayudar a potenciarla.
             </p>
             <p style="text-align: center; color: var(--text-light); font-size: 0.9rem; margin-bottom: 1.5rem;">Evaluación inicial sin costo.</p>
 
@@ -1650,9 +2005,10 @@
                             <label for="location">¿Dónde está tu propiedad?</label>
                             <select id="location" name="location" required aria-describedby="location-error">
                                 <option value="">Selecciona una ubicación</option>
-                                <option value="algarrobo">Algarrobo</option>
-                                <option value="mirasol">Mirasol</option>
-                                <option value="el-yeco">El Yeco</option>
+                                <option value="algarrobo-centro">Algarrobo centro</option>
+                                <option value="algarrobo-costanera">Algarrobo costanera / playa</option>
+                                <option value="el-canelo">El Canelo</option>
+                                <option value="el-quisco">El Quisco</option>
                                 <option value="otra">Otra zona</option>
                             </select>
                             <p class="field-error" id="location-error" role="alert" hidden></p>
@@ -1663,35 +2019,27 @@
                                 <option value="">Selecciona tipo</option>
                                 <option value="casa">Casa</option>
                                 <option value="depto">Departamento</option>
-                                <option value="villa">Villa</option>
+                                <option value="cabana">Cabaña</option>
                             </select>
                             <p class="field-error" id="type-error" role="alert" hidden></p>
                         </div>
                     </div>
 
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="bedrooms">Dormitorios</label>
-                            <select id="bedrooms" name="bedrooms" required aria-describedby="bedrooms-error">
-                                <option value="">Selecciona cantidad</option>
-                                <option value="1">1</option>
-                                <option value="2">2</option>
-                                <option value="3">3</option>
-                                <option value="4+">4 o más</option>
-                            </select>
-                            <p class="field-error" id="bedrooms-error" role="alert" hidden></p>
-                        </div>
-                        <div class="form-group">
-                            <label for="personal-use">¿La utilizas personalmente?</label>
-                            <select id="personal-use" name="personal-use" required aria-describedby="personal-use-error">
-                                <option value="">Selecciona opción</option>
-                                <option value="si">Sí</option>
-                                <option value="no">No</option>
-                                <option value="algunas">Algunas fechas</option>
-                            </select>
-                            <p class="field-error" id="personal-use-error" role="alert" hidden></p>
-                        </div>
+                    <!-- [NUEVO] Filtro de presupuesto -->
+                    <div class="form-group">
+                        <label for="budget">¿Cuánto podrías invertir para dejar tu propiedad lista para recibir huéspedes?</label>
+                        <p style="font-size:0.8rem;color:var(--text-light);margin:-0.2rem 0 0.5rem;">Por ejemplo: equipamiento básico, ropa de cama, reparaciones menores o decoración.</p>
+                        <select id="budget" name="budget" required aria-describedby="budget-error">
+                            <option value="">Selecciona un rango</option>
+                            <option value="nada">Nada por ahora: quiero empezar con lo que tiene</option>
+                            <option value="hasta-300k">Hasta $300.000</option>
+                            <option value="300k-1m">Entre $300.000 y $1.000.000</option>
+                            <option value="mas-1m">Más de $1.000.000</option>
+                            <option value="no-se">No lo sé, necesito orientación</option>
+                        </select>
+                        <p class="field-error" id="budget-error" role="alert" hidden></p>
                     </div>
+
 
                     <div class="form-group">
                         <div class="landscaping-label">
@@ -1722,8 +2070,8 @@
                     </div>
 
                     <div class="form-group">
-                        <label for="email">Email</label>
-                        <input type="email" id="email" name="email" placeholder="tu@email.com" autocomplete="email" required aria-describedby="email-error">
+                        <label for="email">Email <span style="font-weight:400;color:var(--text-light);">(opcional)</span></label>
+                        <input type="email" id="email" name="email" placeholder="tu@email.com" autocomplete="email" aria-describedby="email-error">
                         <p class="field-error" id="email-error" role="alert" hidden></p>
                     </div>
 
@@ -1734,6 +2082,14 @@
                         </label>
                         <p class="field-error" id="consent-error" role="alert" hidden></p>
                     </div>
+
+                    <!-- [NUEVO] Origen del contacto: se completa solo (perfil elegido y UTMs del anuncio) -->
+                    <input type="hidden" name="perfil" id="perfil">
+                    <input type="hidden" name="utm_source" id="utm_source">
+                    <input type="hidden" name="utm_medium" id="utm_medium">
+                    <input type="hidden" name="utm_campaign" id="utm_campaign">
+                    <input type="hidden" name="utm_content" id="utm_content">
+                    <input type="hidden" name="fbclid" id="fbclid">
 
                     <!-- Anti-spam: los humanos no ven este campo -->
                     <div class="hp-field" aria-hidden="true">
@@ -1764,11 +2120,59 @@
 
                 <div class="faq-item">
                     <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>¿Cuánto cuesta?</span>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Asesoría: pago único de $150.000. Gestión: 15% y Nómade: 18% de los ingresos por reservas, calculados después de descontar la tarifa de Airbnb. Solo cobramos comisión cuando hay reservas: si la propiedad no se arrienda, no pagas gestión. El aseo y la lavandería se le cobran al huésped al momento de reservar; la reposición de insumos y amenities se descuenta del ingreso bruto y queda detallada en tu reporte mensual. La asesoría de decoración y amoblado tiene un valor de $200.000.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>¿Por qué publicar en Airbnb y no arrendar por mi cuenta?</span>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Arrendar por tu cuenta parece más simple, pero te deja sin respaldo. En Airbnb:</p>
+                        <ul style="margin:0.6rem 0 0 1.1rem;font-size:0.9rem;line-height:1.7;">
+                            <li><strong>Sabes quién llega:</strong> la identidad del responsable de la reserva está verificada y puedes ver su historial con otros anfitriones.</li>
+                            <li><strong>El pago está asegurado:</strong> el huésped paga completo al reservar, sin transferencias pendientes ni comprobantes falsos.</li>
+                            <li><strong>Todo queda por escrito:</strong> noches, fechas de llegada y salida, reglas de la casa y condiciones quedan aceptadas por el huésped.</li>
+                            <li><strong>Hay protección:</strong> AirCover cubre daños causados por huéspedes y Airbnb revisa las reservas para bloquear las de riesgo de fiesta.</li>
+                            <li><strong>Hay quien medie:</strong> ante un problema, Airbnb cuenta con soporte y línea de seguridad las 24 horas.</li>
+                            <li><strong>Más visibilidad:</strong> tu propiedad llega a huéspedes que nunca la habrían conocido &ldquo;por dato&rdquo;.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>¿Qué necesita mi propiedad para empezar?</span>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Antes del primer huésped debe contar con: equipamiento básico completo (cocina, ropa de cama y artículos de limpieza), extintor, botiquín, un contacto local de emergencia y 3 juegos adicionales de llaves. Además, por seguridad: portería con control de acceso en departamentos, o alarma monitoreada en casas. En la evaluación te entregamos el listado completo. Si la propiedad necesita mejorar su presentación, contamos con asesoría de decoración y amoblado, y con servicio de paisajismo y jardinería.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>¿Quién cuida la propiedad cuando no hay reservas?</span>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Nuestra responsabilidad acompaña cada estadía: preparación, llegada, salida y revisión. En los días sin reservas, la propiedad queda bajo el cuidado del propietario. En el plan Nómade sumamos una revisión mensual de estado para detectar a tiempo lo que haya que reparar.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
                         <span>¿Qué pasa si algo se rompe?</span>
                         <span class="faq-toggle">▼</span>
                     </div>
                     <div class="faq-answer">
-                        <p>Detectamos la situación y, según el plan contratado, coordinamos la solución con proveedores locales. Los costos correspondientes a reparaciones son informados y gestionados con el propietario.</p>
+                        <p>Lo detectamos, te informamos y, según el plan, coordinamos la solución con proveedores locales. Si el daño lo causó un huésped de Airbnb, primero le solicitamos el pago y, si no responde o no paga, gestionamos el reembolso con AirCover para anfitriones, la protección incluida en cada reserva de Airbnb. Cubre hasta USD 3 millones por daños de huéspedes a la propiedad y sus pertenencias, incluida la limpieza profunda y los ingresos perdidos si hay que cancelar reservas por esos daños. No cubre el desgaste normal ni los desastres naturales, y la solicitud debe hacerse dentro de los 14 días siguientes a la salida del huésped. Lo que no cubra AirCover, y las mantenciones habituales, son costo del propietario y quedan respaldados en tu reporte mensual.</p>
                     </div>
                 </div>
 
@@ -1778,7 +2182,7 @@
                         <span class="faq-toggle">▼</span>
                     </div>
                     <div class="faq-answer">
-                        <p>Recibes tus ingresos según la modalidad acordada y un reporte con el detalle de reservas, ingresos, comisiones y gastos correspondientes.</p>
+                        <p>Recibes tus ingresos según la modalidad acordada, junto a un reporte mensual con el detalle de reservas, ingresos, tarifa de gestión y gastos, con sus respaldos.</p>
                     </div>
                 </div>
 
@@ -1788,7 +2192,7 @@
                         <span class="faq-toggle">▼</span>
                     </div>
                     <div class="faq-answer">
-                        <p>Los gastos propios de la propiedad, como servicios básicos, mantenimiento y reparaciones estructurales, corresponden al propietario. Los servicios asociados a la operación dependen del plan contratado y quedan establecidos previamente.</p>
+                        <p>Hay dos tipos. Las mantenciones y reparaciones, los insumos, los amenities y las tarifas de plataforma corresponden al propietario, pero nosotras los gestionamos y los detallamos en tu reporte mensual. El agua, la luz, el gas, internet, las plataformas de entretenimiento, los gastos comunes y las contribuciones son responsabilidad directa del propietario, que los paga por su cuenta.</p>
                     </div>
                 </div>
 
@@ -1798,7 +2202,7 @@
                         <span class="faq-toggle">▼</span>
                     </div>
                     <div class="faq-answer">
-                        <p>Las condiciones de permanencia se establecen al contratar el servicio y quedan especificadas en el acuerdo.</p>
+                        <p>Sí, 3 meses en los planes Gestión y Nómade. Es el tiempo que necesitamos para ajustar precios, sumar evaluaciones y mostrarte resultados reales. Luego puedes continuar o terminar según lo establecido en el acuerdo.</p>
                     </div>
                 </div>
 
@@ -1819,7 +2223,7 @@
     <section class="cta-final">
         <div class="container">
             <h2>Tu propiedad ya está aquí. Ahora hagámosla trabajar.</h2>
-            <p>Cuéntanos sobre ella y descubre si tiene potencial para el arriendo temporal y qué necesitaría para comenzar.</p>
+            <p>Cuéntanos sobre ella y descubre si tiene potencial para la renta corta y qué necesitaría para comenzar.</p>
             <a href="#evaluacion" class="btn btn-primary">Quiero evaluar mi propiedad</a>
             <div class="cta-contact">
                 O escríbenos directamente por WhatsApp: <a href="https://wa.me/56984227139?text=Hola%2C%20quiero%20evaluar%20mi%20propiedad%20en%20Algarrobo" data-track="whatsapp" target="_blank" rel="noopener">+56 9 8422 7139</a>
@@ -1832,8 +2236,12 @@
         <div class="modal-content">
             <div class="modal-icon">✓</div>
             <h3>¡Perfecto!</h3>
-            <p>Recibimos tu información. Nos pondremos en contacto pronto para evaluar tu propiedad.</p>
-            <button class="btn btn-primary" onclick="cerrarModal()">Entendido</button>
+            <p>Recibimos tu información. Te escribimos por WhatsApp dentro de 24 horas para coordinar la evaluación de tu propiedad.</p>
+            <p style="font-size:0.85rem;color:var(--text-light);">¿Prefieres no esperar? Escríbenos ahora.</p>
+            <div style="display:flex;gap:0.8rem;justify-content:center;flex-wrap:wrap;">
+                <a class="btn btn-secondary" href="https://wa.me/56984227139?text=Hola%2C%20acabo%20de%20enviar%20el%20formulario%20para%20evaluar%20mi%20propiedad" data-track="whatsapp" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+                <button class="btn btn-primary" onclick="cerrarModal()">Entendido</button>
+            </div>
         </div>
     </div>
 
@@ -1859,7 +2267,7 @@
                 <div class="footer-section">
                     <div style="margin-bottom: 1rem;">
                         <img src="logo-footer.png" alt="Gestión Nómade" class="footer-logo">
-                        <p>Administración local de propiedades de arriendo temporal en Algarrobo.</p>
+                        <p>Administración local en Algarrobo.</p>
                     </div>
                 </div>
 
@@ -1930,11 +2338,10 @@
         const rules = {
             location: (el) => el.value ? '' : 'Selecciona dónde está tu propiedad.',
             type: (el) => el.value ? '' : 'Selecciona el tipo de propiedad.',
-            bedrooms: (el) => el.value ? '' : 'Selecciona la cantidad de dormitorios.',
-            'personal-use': (el) => el.value ? '' : 'Cuéntanos si la utilizas personalmente.',
+            budget: (el) => el.value ? '' : 'Selecciona un rango de inversión.',
             name: (el) => el.value.trim().length >= 3 ? '' : 'Ingresa tu nombre (mínimo 3 letras).',
             whatsapp: (el) => normalizePhone(el.value.trim()) ? '' : 'Ingresa un WhatsApp chileno válido, por ejemplo +56 9 1234 5678.',
-            email: (el) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(el.value.trim()) ? '' : 'Ingresa un correo válido, por ejemplo nombre@correo.com.',
+            email: (el) => (!el.value.trim() || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(el.value.trim())) ? '' : 'Ingresa un correo válido, por ejemplo nombre@correo.com.',
             consent: (el) => el.checked ? '' : 'Debes aceptar para que podamos contactarte.'
         };
 
@@ -2030,6 +2437,27 @@
         document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
         window.addEventListener('resize', () => { if (window.innerWidth > 768) setMenu(false); });
 
+        // [NUEVO] Origen del contacto: guarda UTMs del anuncio y el perfil elegido
+        (function () {
+            const keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'fbclid'];
+            const params = new URLSearchParams(window.location.search);
+            keys.forEach((k) => {
+                const v = params.get(k);
+                if (v) { try { sessionStorage.setItem('gn_' + k, v); } catch (e) {} }
+                let stored = null;
+                try { stored = sessionStorage.getItem('gn_' + k); } catch (e) {}
+                const input = document.getElementById(k);
+                if (input && (v || stored)) input.value = v || stored;
+            });
+            const perfilInput = document.getElementById('perfil');
+            const perfiles = ['casa-familiar', 'inversion', 'ya-arriendo', 'cabana'];
+            const hash = window.location.hash.replace('#', '');
+            if (perfilInput && perfiles.includes(hash)) perfilInput.value = hash;
+            document.querySelectorAll('.perfil-cta').forEach((btn) => {
+                btn.addEventListener('click', () => { if (perfilInput) perfilInput.value = btn.dataset.perfil; });
+            });
+        })();
+
         // Smooth scroll
         document.querySelectorAll('a[href^="#"]').forEach(link => {
             link.addEventListener('click', function(e) {
@@ -2041,5 +2469,23 @@
             });
         });
     </script>
+    <!-- [NUEVO] Aviso de cookies (informativo) -->
+    <div class="cookie-bar" id="cookie-bar" role="region" aria-label="Aviso de cookies" hidden>
+        <p>Usamos cookies para medir nuestros anuncios y mejorar el sitio. Más información en nuestra <a href="privacidad.html" target="_blank" rel="noopener">política de privacidad</a>.</p>
+        <button type="button" id="cookie-ok">Entendido</button>
+    </div>
+    <script>
+        (function () {
+            const bar = document.getElementById('cookie-bar');
+            let seen = null;
+            try { seen = localStorage.getItem('gn_cookies_ok'); } catch (e) {}
+            if (!seen) bar.hidden = false;
+            document.getElementById('cookie-ok').addEventListener('click', () => {
+                bar.hidden = true;
+                try { localStorage.setItem('gn_cookies_ok', '1'); } catch (e) {}
+            });
+        })();
+    </script>
+
 </body>
 </html>

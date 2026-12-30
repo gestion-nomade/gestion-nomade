@@ -2144,6 +2144,7 @@
                 Cuéntanos dónde está y cómo es. Evaluaremos su ubicación, características y condiciones para orientarte sobre su potencial de renta corta y las mejoras que podrían ayudar a potenciarla.
             </p>
             <p style="text-align: center; color: var(--text-light); font-size: 0.9rem; margin-bottom: 1.5rem;">Evaluación inicial sin costo.</p>
+            <p style="text-align: center; max-width: 600px; margin: 0 auto 1.5rem;">Antes del primer huésped equipamos y revisamos tu propiedad: sábanas, protectores, extintor, botiquín y arreglos menores. Eso parte desde $350.000.</p>
 
             <div class="form-container">
                 <form id="eval-form" novalidate>
@@ -2172,21 +2173,18 @@
                         </div>
                     </div>
 
-                    <!-- [NUEVO] Filtro de presupuesto -->
                     <div class="form-group">
-                        <label for="budget">¿Cuánto podrías invertir para dejar tu propiedad lista para recibir huéspedes?</label>
-                        <p style="font-size:0.8rem;color:var(--text-light);margin:-0.2rem 0 0.5rem;">Por ejemplo: equipamiento básico, ropa de cama, reparaciones menores o decoración.</p>
-                        <select id="budget" name="budget" required aria-describedby="budget-error">
-                            <option value="">Selecciona un rango</option>
-                            <option value="nada">Nada por ahora: quiero empezar con lo que tiene</option>
-                            <option value="hasta-300k">Hasta $300.000</option>
-                            <option value="300k-1m">Entre $300.000 y $1.000.000</option>
-                            <option value="mas-1m">Más de $1.000.000</option>
-                            <option value="no-se">No lo sé, necesito orientación</option>
-                        </select>
-                        <p class="field-error" id="budget-error" role="alert" hidden></p>
+                        <label id="minimo-q">¿Cuentas con al menos $350.000 para dejar tu propiedad lista para arrendar?</label>
+                        <div class="landscaping-options" id="minimo-options" role="radiogroup" aria-labelledby="minimo-q" aria-required="true">
+                            <label style="display: inline-flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                <input type="radio" name="presupuesto_minimo" value="si" style="cursor: pointer;"> Sí
+                            </label>
+                            <label style="display: inline-flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                <input type="radio" name="presupuesto_minimo" value="no" style="cursor: pointer;"> No
+                            </label>
+                        </div>
+                        <p class="field-error" id="minimo-error" role="alert" hidden></p>
                     </div>
-
 
                     <div class="form-group">
                         <div class="landscaping-label">
@@ -2373,7 +2371,7 @@
             <p>Cuéntanos sobre ella y descubre si tiene potencial para la renta corta y qué necesitaría para comenzar.</p>
             <a href="#evaluacion" class="btn btn-primary">Quiero evaluar mi propiedad</a>
             <div class="cta-contact">
-                O escríbenos directamente por WhatsApp: <a href="https://wa.me/56984227139?text=Hola%2C%20quiero%20evaluar%20mi%20propiedad%20en%20Algarrobo" data-track="whatsapp" target="_blank" rel="noopener">+56 9 8422 7139</a>
+                O por WhatsApp: <a href="https://wa.me/56984227139?text=Hola%2C%20quiero%20evaluar%20mi%20propiedad%20en%20Algarrobo" data-track="whatsapp" target="_blank" rel="noopener">escribir ahora</a>
             </div>
         </div>
     </section>
@@ -2398,6 +2396,20 @@
             <h3>Algo salió mal</h3>
             <p>Por favor, intenta nuevamente o contacta vía WhatsApp.</p>
             <button class="btn btn-primary" onclick="cerrarModal()">Intentar de nuevo</button>
+        </div>
+    </div>
+
+    <div id="waModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="wa-q">
+        <div class="modal-content">
+            <h3 id="wa-q">¿Cuentas con al menos $350.000 para dejar tu propiedad lista para arrendar?</h3>
+            <div id="wa-ask" style="display:flex;gap:0.8rem;justify-content:center;flex-wrap:wrap;margin-top:1.2rem;">
+                <a class="btn btn-primary" id="wa-si" data-track="whatsapp" data-filtrado target="_blank" rel="noopener">Sí, escribir por WhatsApp</a>
+                <button type="button" class="btn btn-secondary" id="wa-no">No</button>
+            </div>
+            <div id="wa-fin" hidden>
+                <p role="status">Cuando tengas el presupuesto listo, escríbenos y evaluamos tu propiedad.</p>
+                <button type="button" class="btn btn-primary" id="wa-cerrar">Entendido</button>
+            </div>
         </div>
     </div>
 
@@ -2485,7 +2497,6 @@
         const rules = {
             location: (el) => el.value ? '' : 'Selecciona dónde está tu propiedad.',
             type: (el) => el.value ? '' : 'Selecciona el tipo de propiedad.',
-            budget: (el) => el.value ? '' : 'Selecciona un rango de inversión.',
             name: (el) => el.value.trim().length >= 3 ? '' : 'Ingresa tu nombre (mínimo 3 letras).',
             whatsapp: (el) => normalizePhone(el.value.trim()) ? '' : 'Ingresa un WhatsApp chileno válido, por ejemplo +56 9 1234 5678.',
             email: (el) => (!el.value.trim() || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(el.value.trim())) ? '' : 'Ingresa un correo válido, por ejemplo nombre@correo.com.',
@@ -2502,7 +2513,21 @@
             return !msg;
         };
 
+        // Filtro de presupuesto mínimo: con "No" el formulario no se envía
+        const minimoError = document.getElementById('minimo-error');
+        const validateMinimo = () => {
+            const checked = form.querySelector('input[name="presupuesto_minimo"]:checked');
+            let msg = '';
+            if (!checked) msg = 'Responde Sí o No para continuar.';
+            else if (checked.value === 'no') msg = 'Cuando tengas el presupuesto listo, escríbenos y evaluamos tu propiedad.';
+            minimoError.textContent = msg;
+            minimoError.hidden = !msg;
+            return !msg;
+        };
+
         if (form) {
+            form.querySelectorAll('input[name="presupuesto_minimo"]').forEach((r) => r.addEventListener('change', validateMinimo));
+
             Object.keys(rules).forEach((id) => {
                 const el = document.getElementById(id);
                 el.addEventListener('blur', () => {
@@ -2520,9 +2545,21 @@
             form.addEventListener('submit', async (e) => {
                 e.preventDefault();
 
+                // Con "No" se detiene aquí, sin pedir el resto de los campos
+                if (form.querySelector('input[name="presupuesto_minimo"][value="no"]').checked) {
+                    validateMinimo();
+                    form.querySelector('input[name="presupuesto_minimo"][value="no"]').focus();
+                    return;
+                }
+
                 const invalid = Object.keys(rules).filter((id) => !validateField(id));
-                if (invalid.length) {
-                    document.getElementById(invalid[0]).focus();
+                const minimoOk = validateMinimo();
+                if (!minimoOk || invalid.length) {
+                    // Enfoca el primer campo con error según su orden en pantalla
+                    const targets = invalid.map((id) => document.getElementById(id));
+                    if (!minimoOk) targets.push(form.querySelector('input[name="presupuesto_minimo"]'));
+                    targets.sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
+                    targets[0].focus();
                     return;
                 }
 
@@ -2545,6 +2582,7 @@
                         document.getElementById('successModal').classList.add('active');
                         if (window.trackConversion) window.trackConversion('generate_lead', { form: 'evaluacion', location: formData.get('location') });
                         form.reset();
+                        minimoError.hidden = true;
                         Object.keys(rules).forEach((id) => document.getElementById(id).setAttribute('aria-invalid', 'false'));
                     } else {
                         document.getElementById('errorModal').classList.add('active');
@@ -2557,6 +2595,33 @@
                 }
             });
         }
+
+        // Filtro antes de abrir WhatsApp (no aplica a quien ya pasó por el formulario)
+        const waModal = document.getElementById('waModal');
+        const waSi = document.getElementById('wa-si');
+        const waAsk = document.getElementById('wa-ask');
+        const waFin = document.getElementById('wa-fin');
+        const cerrarWa = () => waModal.classList.remove('active');
+        document.addEventListener('click', (e) => {
+            const link = e.target.closest('a[data-track="whatsapp"]');
+            if (!link || link.hasAttribute('data-filtrado') || link.closest('#successModal')) return;
+            e.preventDefault();
+            e.stopPropagation();
+            waSi.href = link.href;
+            waAsk.style.display = 'flex';
+            waFin.hidden = true;
+            waModal.classList.add('active');
+            waSi.focus();
+        }, true);
+        waSi.addEventListener('click', () => setTimeout(cerrarWa, 0));
+        document.getElementById('wa-no').addEventListener('click', () => {
+            waAsk.style.display = 'none';
+            waFin.hidden = false;
+            document.getElementById('wa-cerrar').focus();
+        });
+        document.getElementById('wa-cerrar').addEventListener('click', cerrarWa);
+        waModal.addEventListener('click', (e) => { if (e.target === waModal) cerrarWa(); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrarWa(); });
 
         // Clics en WhatsApp (medición)
         document.addEventListener('click', (e) => {

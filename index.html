@@ -2371,7 +2371,7 @@
             <p>Cuéntanos sobre ella y descubre si tiene potencial para la renta corta y qué necesitaría para comenzar.</p>
             <a href="#evaluacion" class="btn btn-primary">Quiero evaluar mi propiedad</a>
             <div class="cta-contact">
-                O escríbenos directamente por WhatsApp: <a href="https://wa.me/56984227139?text=Hola%2C%20quiero%20evaluar%20mi%20propiedad%20en%20Algarrobo" data-track="whatsapp" target="_blank" rel="noopener">+56 9 8422 7139</a>
+                O por WhatsApp: <a href="https://wa.me/56984227139?text=Hola%2C%20quiero%20evaluar%20mi%20propiedad%20en%20Algarrobo" data-track="whatsapp" target="_blank" rel="noopener">escribir ahora</a>
             </div>
         </div>
     </section>
@@ -2396,6 +2396,20 @@
             <h3>Algo salió mal</h3>
             <p>Por favor, intenta nuevamente o contacta vía WhatsApp.</p>
             <button class="btn btn-primary" onclick="cerrarModal()">Intentar de nuevo</button>
+        </div>
+    </div>
+
+    <div id="waModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="wa-q">
+        <div class="modal-content">
+            <h3 id="wa-q">¿Cuentas con al menos $350.000 para dejar tu propiedad lista para arrendar?</h3>
+            <div id="wa-ask" style="display:flex;gap:0.8rem;justify-content:center;flex-wrap:wrap;margin-top:1.2rem;">
+                <a class="btn btn-primary" id="wa-si" data-track="whatsapp" data-filtrado target="_blank" rel="noopener">Sí, escribir por WhatsApp</a>
+                <button type="button" class="btn btn-secondary" id="wa-no">No</button>
+            </div>
+            <div id="wa-fin" hidden>
+                <p role="status">Cuando tengas el presupuesto listo, escríbenos y evaluamos tu propiedad.</p>
+                <button type="button" class="btn btn-primary" id="wa-cerrar">Entendido</button>
+            </div>
         </div>
     </div>
 
@@ -2581,6 +2595,33 @@
                 }
             });
         }
+
+        // Filtro antes de abrir WhatsApp (no aplica a quien ya pasó por el formulario)
+        const waModal = document.getElementById('waModal');
+        const waSi = document.getElementById('wa-si');
+        const waAsk = document.getElementById('wa-ask');
+        const waFin = document.getElementById('wa-fin');
+        const cerrarWa = () => waModal.classList.remove('active');
+        document.addEventListener('click', (e) => {
+            const link = e.target.closest('a[data-track="whatsapp"]');
+            if (!link || link.hasAttribute('data-filtrado') || link.closest('#successModal')) return;
+            e.preventDefault();
+            e.stopPropagation();
+            waSi.href = link.href;
+            waAsk.style.display = 'flex';
+            waFin.hidden = true;
+            waModal.classList.add('active');
+            waSi.focus();
+        }, true);
+        waSi.addEventListener('click', () => setTimeout(cerrarWa, 0));
+        document.getElementById('wa-no').addEventListener('click', () => {
+            waAsk.style.display = 'none';
+            waFin.hidden = false;
+            document.getElementById('wa-cerrar').focus();
+        });
+        document.getElementById('wa-cerrar').addEventListener('click', cerrarWa);
+        waModal.addEventListener('click', (e) => { if (e.target === waModal) cerrarWa(); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrarWa(); });
 
         // Clics en WhatsApp (medición)
         document.addEventListener('click', (e) => {

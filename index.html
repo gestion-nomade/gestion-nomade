@@ -2144,7 +2144,7 @@
                 Cuéntanos dónde está y cómo es. Evaluaremos su ubicación, características y condiciones para orientarte sobre su potencial de renta corta y las mejoras que podrían ayudar a potenciarla.
             </p>
             <p style="text-align: center; color: var(--text-light); font-size: 0.9rem; margin-bottom: 1.5rem;">Evaluación inicial sin costo.</p>
-            <p style="text-align: center; max-width: 600px; margin: 0 auto 1.5rem;">Antes del primer huésped equipamos y revisamos tu departamento: sábanas, protectores, extintor, botiquín y arreglos menores. Eso parte desde $350.000.</p>
+            <p style="text-align: center; max-width: 600px; margin: 0 auto 1.5rem;">Antes del primer huésped equipamos y revisamos tu propiedad: sábanas, protectores, extintor, botiquín y arreglos menores. Eso parte desde $350.000.</p>
 
             <div class="form-container">
                 <form id="eval-form" novalidate>
@@ -2172,21 +2172,6 @@
                             <p class="field-error" id="type-error" role="alert" hidden></p>
                         </div>
                     </div>
-
-                    <!-- [NUEVO] Filtro de presupuesto -->
-                    <div class="form-group">
-                        <label for="budget">¿Cuánto podrías invertir para dejar tu propiedad lista para recibir huéspedes?</label>
-                        <p style="font-size:0.8rem;color:var(--text-light);margin:-0.2rem 0 0.5rem;">Por ejemplo: equipamiento básico, ropa de cama, reparaciones menores o decoración.</p>
-                        <select id="budget" name="budget" required aria-describedby="budget-error">
-                            <option value="">Selecciona un rango</option>
-                            <option value="hasta-300k">Hasta $300.000</option>
-                            <option value="300k-1m">Entre $300.000 y $1.000.000</option>
-                            <option value="mas-1m">Más de $1.000.000</option>
-                            <option value="no-se">No lo sé, necesito orientación</option>
-                        </select>
-                        <p class="field-error" id="budget-error" role="alert" hidden></p>
-                    </div>
-
 
                     <div class="form-group">
                         <label id="minimo-q">¿Cuentas con al menos $350.000 para dejar tu propiedad lista para arrendar?</label>
@@ -2498,7 +2483,6 @@
         const rules = {
             location: (el) => el.value ? '' : 'Selecciona dónde está tu propiedad.',
             type: (el) => el.value ? '' : 'Selecciona el tipo de propiedad.',
-            budget: (el) => el.value ? '' : 'Selecciona un rango de inversión.',
             name: (el) => el.value.trim().length >= 3 ? '' : 'Ingresa tu nombre (mínimo 3 letras).',
             whatsapp: (el) => normalizePhone(el.value.trim()) ? '' : 'Ingresa un WhatsApp chileno válido, por ejemplo +56 9 1234 5678.',
             email: (el) => (!el.value.trim() || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(el.value.trim())) ? '' : 'Ingresa un correo válido, por ejemplo nombre@correo.com.',
